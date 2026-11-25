@@ -41,7 +41,7 @@ plugins {
     id("com.android.application") version "9.4.1" apply false
     id("org.jetbrains.kotlin.android") version "2.4.20" apply false
     id("com.google.gms.google-services") version "4.4.2" apply false
-    id("com.huawei.agconnect") version "1.9.1.304" apply false
+    id("com.huawei.agconnect") version "1.9.6.301" apply false
     id("org.gradle.toolchains.foojay-resolver-convention") version ("0.5.0")
 
 }

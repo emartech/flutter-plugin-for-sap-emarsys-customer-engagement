@@ -4,7 +4,7 @@ version '1.0-SNAPSHOT'
 buildscript {
     ext.gradle_version = '9.4.1'
     ext.kotlin_version = '2.4.20'
-    ext.agconnect_version = '1.9.1.304'
+    ext.agconnect_version = '1.9.6.301'
     repositories {
         mavenCentral()
         google()
