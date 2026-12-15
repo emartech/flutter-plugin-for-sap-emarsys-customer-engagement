@@ -1,16 +1,8 @@
 package com.emarsys.emarsys_sdk.api
 
-import android.app.Application
 import android.content.Context
-import com.emarsys.Emarsys
-import com.emarsys.config.ConfigLoader
-import com.emarsys.di.isEmarsysComponentSetup
-import com.emarsys.emarsys_sdk.di.DefaultDependencyContainer
-import com.emarsys.emarsys_sdk.di.dependencyContainer
-import com.emarsys.emarsys_sdk.di.dependencyContainerIsSetup
-import com.emarsys.emarsys_sdk.di.setupDependencyContainer
-import com.emarsys.emarsys_sdk.flutter.FlutterBackgroundExecutor
-import com.emarsys.emarsys_sdk.provider.MainHandlerProvider
+import com.emarsys.emarsys_sdk.push.ColdStartSetup
+import com.emarsys.emarsys_sdk.push.PushTokenHandler
 import com.emarsys.service.EmarsysHuaweiMessagingServiceUtils
 import com.huawei.hms.push.HmsMessageService
 import com.huawei.hms.push.RemoteMessage
@@ -19,21 +11,11 @@ import java.util.*
 class EmarsysHuaweiMessagingService : HmsMessageService() {
 
     companion object {
-        private val configLoader = ConfigLoader()
-
         private val messageQueue: MutableList<RemoteMessage> =
                 Collections.synchronizedList(LinkedList())
 
         fun showInitialMessages(context: Context) {
-            if (isEmarsysComponentSetup()) {
-                handleMessageQueue(context)
-            } else {
-                Emarsys.setup(
-                    configLoader.loadConfigFromSharedPref(
-                        context.applicationContext as Application,
-                        "emarsys_setup_cache"
-                    ).build()
-                )
+            if (ColdStartSetup.ensureSetup(context)) {
                 handleMessageQueue(context)
             }
         }
@@ -50,13 +32,6 @@ class EmarsysHuaweiMessagingService : HmsMessageService() {
 
     override fun onMessageReceived(message: RemoteMessage) {
         super.onMessageReceived(message)
-        if (!isEmarsysComponentSetup()) {
-            initFlutterEngine {
-                MainHandlerProvider.provide().post {
-                    it.awakeFlutterCallback(dependencyContainer().flutterWrapperSharedPreferences)
-                }
-            }
-        }
         synchronized(messageQueue) {
             messageQueue.add(message)
         }
@@ -65,20 +40,6 @@ class EmarsysHuaweiMessagingService : HmsMessageService() {
 
     override fun onNewToken(pushToken: String) {
         super.onNewToken(pushToken)
-        initFlutterEngine {
-            dependencyContainer().pushTokenStorage.pushToken = pushToken
-        }
-    }
-
-    private fun initFlutterEngine(onCompleted: (FlutterBackgroundExecutor) -> Unit) {
-        val executor = FlutterBackgroundExecutor(application)
-        executor.startBackgroundIsolate { dartExecutor ->
-            if (dependencyContainerIsSetup()) {
-                dependencyContainer().messenger = dartExecutor
-            } else {
-                setupDependencyContainer(DefaultDependencyContainer(application, dartExecutor))
-            }
-            onCompleted.invoke(executor)
-        }
+        PushTokenHandler.onNewToken(applicationContext, pushToken)
     }
 }

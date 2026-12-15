@@ -40,7 +40,7 @@ scripts:
     -  flutter test
   test-android:
     -  echo running Android unit tests
-    -  cd example/android && ./gradlew clean testDebugUnitTest -x lint -x :integration_test:testDebugUnitTest -x :integration_test:testProfileUnitTest -x :integration_test:testReleaseUnitTest
+    -  cd example/android && ./gradlew clean testDebugUnitTest -x lint -x :integration_test:testDebugUnitTest
   pretest-ios:
     - open /Applications/Xcode.app/Contents/Developer/Applications/Simulator.app/
   test-ios:

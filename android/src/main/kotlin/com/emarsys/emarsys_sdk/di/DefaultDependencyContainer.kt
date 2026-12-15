@@ -22,6 +22,7 @@ class DefaultDependencyContainer(
 ) : DependencyContainer {
     companion object {
         const val EMARSYS_SETUP_CACHE_SHARED_PREFERENCES = "emarsys_setup_cache"
+        const val FLUTTER_WRAPPER_SHARED_PREFERENCES = "flutter_wrapper"
     }
 
     override var messenger: BinaryMessenger = binaryMessenger
@@ -90,7 +91,7 @@ class DefaultDependencyContainer(
     }
 
     override val flutterWrapperSharedPreferences: SharedPreferences by lazy {
-        application.getSharedPreferences("flutter_wrapper", 0)
+        application.getSharedPreferences(FLUTTER_WRAPPER_SHARED_PREFERENCES, 0)
     }
 
     override val pushTokenStorage: PushTokenStorage by lazy {
