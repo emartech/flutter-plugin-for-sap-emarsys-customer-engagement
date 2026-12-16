@@ -79,3 +79,7 @@ Podfile.lock
 .idea/
 example/android/app/local.properties
 detect.sh
+
+### Swift Package Manager ###
+.build/
+.swiftpm/
