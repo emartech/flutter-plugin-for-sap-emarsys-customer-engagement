@@ -32,7 +32,7 @@ jobs:
       - name: Setup flutter env
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: "3.35.1"
+          flutter-version: "3.41.6"
           architecture: x64
           channel: "stable"
           
@@ -59,7 +59,7 @@ jobs:
       - name: Setup flutter env
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: "3.35.1"
+          flutter-version: "3.41.6"
           architecture: x64
           channel: "stable"
 
@@ -96,8 +96,14 @@ jobs:
           filename: FlutterExampleNotificationServiceProvProf.mobileprovision
           secret: ${{ secrets.EXAMPLE_NOTIFICATION_SERVICE_PROV_PROF_BASE64 }}
 
-      - name: Install Dependencies
-        run: (cd example/ios && pod install --no-repo-update)
+      - name: Verify podspec (CocoaPods fallback)
+        run: |
+          pod lib lint ios/emarsys_sdk.podspec --quick --allow-warnings
+          .github/scripts/verify-podspec-sources.sh
+        shell: bash
+
+      - name: Prepare Swift packages
+        run: (cd example && flutter build ios --config-only --simulator)
         shell: bash
 
       - name: Run iOS unit tests
@@ -113,16 +119,12 @@ jobs:
       - name: Setup flutter env
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: "3.35.1"
+          flutter-version: "3.41.6"
           architecture: x64
           channel: "stable"
 
       - name: Update dependencies
         run: flutter pub get
-
-      - name: Install Dependencies
-        run: (cd example/ios && pod install --no-repo-update --verbose)
-        shell: bash
 
       - name: Run Flutter Tests
         run: flutter test
@@ -133,7 +135,7 @@ jobs:
       - name: Setup flutter env
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: "3.35.1"
+          flutter-version: "3.41.6"
           architecture: x64
           channel: "stable"
 
