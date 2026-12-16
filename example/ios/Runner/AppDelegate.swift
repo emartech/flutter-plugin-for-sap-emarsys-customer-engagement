@@ -19,13 +19,10 @@ class CustomDelegate: NSObject, UNUserNotificationCenterDelegate {
 }
 
 @main
-@objc class AppDelegate: EmarsysAppDelegate {
+@objc class AppDelegate: EmarsysAppDelegate, FlutterImplicitEngineDelegate {
     
-    override func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil) -> Bool {
-        GeneratedPluginRegistrant.register(with: self)
-        let result =  super.application(application, didFinishLaunchingWithOptions: launchOptions)
-        
-        return result
+    func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
+        GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
     }
     
     override func notificationCenterDelegateDataSource() -> [UNUserNotificationCenterDelegate] {
