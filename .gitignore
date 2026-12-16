@@ -83,3 +83,4 @@ detect.sh
 ### Swift Package Manager ###
 .build/
 .swiftpm/
+**/xcshareddata/swiftpm/Package.resolved
