@@ -16,7 +16,7 @@ This is the iOS native part of the Flutter plug-in for SAP Emarsys Customer Enga
   s.source_files = 'emarsys_sdk/Sources/emarsys_sdk/**/*.swift'
   s.dependency 'Flutter'
   s.dependency 'EmarsysSDK','~> 3.10.2'
-  s.platform = :ios, '14.0'
+  s.platform = :ios, '15.0'
 
   # Flutter.framework does not contain a i386 slice.
   s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES', 'EXCLUDED_ARCHS[sdk=iphonesimulator*]' => 'i386' }
