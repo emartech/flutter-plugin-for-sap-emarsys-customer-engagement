@@ -1,5 +1,5 @@
 import UserNotifications
-import EmarsysNotificationService
+import EmarsysSDK
 
 class NotificationService: EMSNotificationService {
 
