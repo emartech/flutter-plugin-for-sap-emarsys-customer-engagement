@@ -8,7 +8,7 @@ plugins {
 
 android {
     namespace = "com.emarsys.emarsys_sdk_example"
-    compileSdk = 36
+    compileSdk = 37
     ndkVersion = "28.2.13676358"
     defaultConfig {
         applicationId = "com.emarsys.emarsys_sdk_example"

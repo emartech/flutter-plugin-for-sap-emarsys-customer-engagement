@@ -42,7 +42,7 @@ apply plugin: 'kotlin-android'
 
 android {
     namespace 'com.emarsys.emarsys_sdk'
-    compileSdk 36
+    compileSdk 37
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
@@ -64,7 +64,7 @@ kotlin {
 }
 
 dependencies {
-    ext.emarsys_sdk_version = '3.11.2'
+    ext.emarsys_sdk_version = '3.12.0'
     ext.junit_version = '4.13.2' 
     ext.kotest_version = '5.9.1'
     ext.mockk_version = '1.13.17'

@@ -5,14 +5,14 @@ import PackageDescription
 let package = Package(
     name: "emarsys_sdk",
     platforms: [
-        .iOS("15.0")
+        .iOS("17.0")
     ],
     products: [
         .library(name: "emarsys-sdk", targets: ["emarsys_sdk"])
     ],
     dependencies: [
         .package(name: "FlutterFramework", path: "../FlutterFramework"),
-        .package(url: "https://github.com/emartech/ios-emarsys-sdk.git", .upToNextMinor(from: "3.10.2"))
+        .package(url: "https://github.com/emartech/ios-emarsys-sdk.git", .upToNextMinor(from: "3.11.0"))
     ],
     targets: [
         .target(
