@@ -1,3 +1,23 @@
+# 2.8.0
+## What's new
+### [iOS](https://github.com/emartech/flutter-plugin-for-sap-emarsys-customer-engagement/)
+* Added Swift Package Manager support for iOS. When Swift Package Manager is enabled (default from Flutter 3.44), the plug-in pulls in the [Emarsys iOS SDK](https://github.com/emartech/ios-emarsys-sdk) through Swift Package Manager.
+* CocoaPods is in read-only state sinsce 2nd of December [CocoaPods](https://github.com/emartech/ios-emarsys-sdk/releases/tag/3.11.0), so CocoaPods users need to follow these insctruction to be able to use the latest iOS SDK version: [iOS 3.11.0](https://github.com/emartech/ios-emarsys-sdk/releases/tag/3.11.0)
+## What's changed
+### [Flutter](https://github.com/emartech/flutter-plugin-for-sap-emarsys-customer-engagement/wiki)
+* Raised the minimum requirements:
+  * Flutter 3.41 (previously 1.20): required by the SPM support
+  * Dart 3.11 (previously 2.15): required by the updated flutter version
+### [Push](https://github.com/emartech/flutter-plugin-for-sap-emarsys-customer-engagement/wiki#3-push)
+* Made stability improvements on Android and changed the push handling while the application process is not running.
+### [Emarsys SDK](https://github.com/emartech/flutter-plugin-for-sap-emarsys-customer-engagement/)
+* Updated underlying [Android SDK](https://github.com/emartech/android-emarsys-sdk/releases/tag/3.12.0) to 3.12.0
+* Updated underlying [iOS SDK](https://github.com/emartech/ios-emarsys-sdk/releases/tag/3.11.0) to 3.11.0
+* Raised the minimum requirements:
+  * iOS 17.0 (previously 14.0)
+### Android
+* Updated the Android build tooling of the plug-in:
+  * `compileSdk` to 37 (previously 36)
 # 2.7.5
 ## What's fixed
 ### [Push](https://github.com/emartech/flutter-plugin-for-sap-emarsys-customer-engagement/wiki#3-push)
