@@ -7,22 +7,16 @@ class CustomEventActionModel extends ActionModel with Equatable {
 
   final Map<String, Object>? payload;
 
-  CustomEventActionModel(
-      {required String id,
-      required String title,
-      required String type,
-      required this.name,
-      this.payload})
-      : super(id, title, type);
+  CustomEventActionModel({
+    required String id,
+    required String title,
+    required String type,
+    required this.name,
+    this.payload,
+  }) : super(id, title, type);
 
   @override
   List<Object?> get props {
-    return [
-      id,
-      title,
-      type,
-      name,
-      payload,
-    ];
+    return [id, title, type, name, payload];
   }
 }

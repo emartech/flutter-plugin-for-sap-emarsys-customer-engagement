@@ -7,13 +7,14 @@ class EmarsysConfig {
   final String? androidSharedSecret;
   final List<String>? androidSharedPackageNames;
   final List<ConsoleLogLevels>? iOSEnabledConsoleLogLevels;
-  EmarsysConfig(
-      {this.applicationCode,
-      this.merchantId,
-      this.androidVerboseConsoleLoggingEnabled,
-      this.androidSharedSecret,
-      this.androidSharedPackageNames,
-      this.iOSEnabledConsoleLogLevels});
+  EmarsysConfig({
+    this.applicationCode,
+    this.merchantId,
+    this.androidVerboseConsoleLoggingEnabled,
+    this.androidSharedSecret,
+    this.androidSharedPackageNames,
+    this.iOSEnabledConsoleLogLevels,
+  });
 
   Map<String, dynamic> toMap() {
     return {
@@ -23,8 +24,9 @@ class EmarsysConfig {
           androidVerboseConsoleLoggingEnabled,
       'androidSharedSecret': androidSharedSecret,
       'androidSharedPackageNames': androidSharedPackageNames,
-      'iOSEnabledConsoleLogLevels':
-          iOSEnabledConsoleLogLevels?.map((logLevel) => logLevel.name).toList()
+      'iOSEnabledConsoleLogLevels': iOSEnabledConsoleLogLevels
+          ?.map((logLevel) => logLevel.name)
+          .toList(),
     };
   }
 }

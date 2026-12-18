@@ -9,8 +9,9 @@ class MessageInbox {
   MessageInbox(this._channel, this._mapper);
 
   Future<List<Message>> fetchMessages() async {
-    List<dynamic>? messages =
-        await _channel.invokeMethod('inbox.fetchMessages');
+    List<dynamic>? messages = await _channel.invokeMethod(
+      'inbox.fetchMessages',
+    );
     if (messages == null) {
       throw TypeError();
     }
@@ -18,12 +19,16 @@ class MessageInbox {
   }
 
   Future<void> addTag(String messageId, String tag) async {
-    return await _channel
-        .invokeMethod('inbox.addTag', {"messageId": messageId, "tag": tag});
+    return await _channel.invokeMethod('inbox.addTag', {
+      "messageId": messageId,
+      "tag": tag,
+    });
   }
 
   Future<void> removeTag(String messageId, String tag) async {
-    return await _channel
-        .invokeMethod('inbox.removeTag', {"messageId": messageId, "tag": tag});
+    return await _channel.invokeMethod('inbox.removeTag', {
+      "messageId": messageId,
+      "tag": tag,
+    });
   }
 }

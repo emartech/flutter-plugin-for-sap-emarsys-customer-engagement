@@ -10,7 +10,8 @@ class MessageMapper extends Mapper<List<dynamic>, List<Message>> {
   List<Message> map(List<dynamic> input) {
     return input
         .where((element) => element != null && (element as Map).isNotEmpty)
-        .map((messageMap) => Message(
+        .map(
+          (messageMap) => Message(
             id: messageMap["id"] as String,
             campaignId: messageMap["campaignId"] as String,
             collapseId: messageMap["collapseId"] as String?,
@@ -27,7 +28,9 @@ class MessageMapper extends Mapper<List<dynamic>, List<Message>> {
                 : [],
             actions: messageMap["actions"] != null
                 ? mapActions(List.from(messageMap["actions"]))
-                : []))
+                : [],
+          ),
+        )
         .toList();
   }
 
@@ -35,10 +38,14 @@ class MessageMapper extends Mapper<List<dynamic>, List<Message>> {
     if (actionList == null) {
       return null;
     }
-    return List.from(actionList
-        .map((actionMap) => actionFromMap(Map<String, Object>.from(actionMap)))
-        .where((element) => element != null)
-        .toList());
+    return List.from(
+      actionList
+          .map(
+            (actionMap) => actionFromMap(Map<String, Object>.from(actionMap)),
+          )
+          .where((element) => element != null)
+          .toList(),
+    );
   }
 
   ActionModel? actionFromMap(Map<String, Object> actionMap) {
@@ -46,30 +53,35 @@ class MessageMapper extends Mapper<List<dynamic>, List<Message>> {
     switch (type) {
       case "MEAppEvent":
         return AppEventActionModel(
-            id: actionMap["id"] as String,
-            title: actionMap["title"] as String,
-            type: actionMap["type"] as String,
-            name: actionMap["name"] as String,
-            payload: actionMap["payload"] != null
-                ? Map<String, Object>.from(
-                    actionMap["payload"] as Map<dynamic, dynamic>)
-                : {});
+          id: actionMap["id"] as String,
+          title: actionMap["title"] as String,
+          type: actionMap["type"] as String,
+          name: actionMap["name"] as String,
+          payload: actionMap["payload"] != null
+              ? Map<String, Object>.from(
+                  actionMap["payload"] as Map<dynamic, dynamic>,
+                )
+              : {},
+        );
       case "MECustomEvent":
         return CustomEventActionModel(
-            id: actionMap["id"] as String,
-            title: actionMap["title"] as String,
-            type: actionMap["type"] as String,
-            name: actionMap["name"] as String,
-            payload: actionMap["payload"] != null
-                ? Map<String, Object>.from(
-                    actionMap["payload"] as Map<dynamic, dynamic>)
-                : {});
+          id: actionMap["id"] as String,
+          title: actionMap["title"] as String,
+          type: actionMap["type"] as String,
+          name: actionMap["name"] as String,
+          payload: actionMap["payload"] != null
+              ? Map<String, Object>.from(
+                  actionMap["payload"] as Map<dynamic, dynamic>,
+                )
+              : {},
+        );
       case "OpenExternalUrl":
         return OpenExternalUrlActionModel(
-            id: actionMap["id"] as String,
-            title: actionMap["title"] as String,
-            type: actionMap["type"] as String,
-            url: actionMap["url"] as String);
+          id: actionMap["id"] as String,
+          title: actionMap["title"] as String,
+          type: actionMap["type"] as String,
+          url: actionMap["url"] as String,
+        );
       default:
         return null;
     }

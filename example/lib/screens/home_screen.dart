@@ -51,8 +51,11 @@ class _HomeScreenState extends State<HomeScreen> {
           _buildElevatedButton("Change App Code", _changeAppCode),
           _buildTextField("Merchant ID", _merchantIdController),
           _buildElevatedButton("Change Merchant ID", _changeMerchantId),
-          _buildTextField("Contact Field ID", _contactFieldIdController,
-              inputType: TextInputType.number),
+          _buildTextField(
+            "Contact Field ID",
+            _contactFieldIdController,
+            inputType: TextInputType.number,
+          ),
           _buildTextField("Contact Field Value", _contactFieldValueController),
           if (contactFieldValue == null)
             _buildElevatedButton("Link Contact", _linkContact)
@@ -75,9 +78,7 @@ class _HomeScreenState extends State<HomeScreen> {
       children: [
         ExpansionPanel(
           headerBuilder: (BuildContext context, bool isExpanded) {
-            return const ListTile(
-              title: Text("Dashboard"),
-            );
+            return const ListTile(title: Text("Dashboard"));
           },
           body: Dashboard(),
           isExpanded: _isDashboardExpanded,
@@ -86,8 +87,11 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildTextField(String label, TextEditingController controller,
-      {TextInputType inputType = TextInputType.text}) {
+  Widget _buildTextField(
+    String label,
+    TextEditingController controller, {
+    TextInputType inputType = TextInputType.text,
+  }) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8.0),
       child: TextField(
@@ -104,10 +108,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _buildElevatedButton(String label, VoidCallback onPressed) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8.0),
-      child: ElevatedButton(
-        onPressed: onPressed,
-        child: Text(label),
-      ),
+      child: ElevatedButton(onPressed: onPressed, child: Text(label)),
     );
   }
 

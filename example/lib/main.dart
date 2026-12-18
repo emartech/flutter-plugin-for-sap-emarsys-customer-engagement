@@ -11,23 +11,27 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   SharedPreferences prefs = await SharedPreferences.getInstance();
 
-  await Emarsys.setup(EmarsysConfig(
-    applicationCode: prefs.getString("appcode") ?? 'EMS74-EFB68',
-    androidVerboseConsoleLoggingEnabled: true,
-    androidSharedPackageNames: ["com.emarsys.sample"],
-    androidSharedSecret: "secret",
-    iOSEnabledConsoleLogLevels: [
-      ConsoleLogLevels.BASIC,
-      ConsoleLogLevels.DEBUG,
-      ConsoleLogLevels.TRACE,
-      ConsoleLogLevels.INFO,
-      ConsoleLogLevels.WARN,
-      ConsoleLogLevels.ERROR,
-    ],
-  ));
+  await Emarsys.setup(
+    EmarsysConfig(
+      applicationCode: prefs.getString("appcode") ?? 'EMS74-EFB68',
+      androidVerboseConsoleLoggingEnabled: true,
+      androidSharedPackageNames: ["com.emarsys.sample"],
+      androidSharedSecret: "secret",
+      iOSEnabledConsoleLogLevels: [
+        ConsoleLogLevels.BASIC,
+        ConsoleLogLevels.DEBUG,
+        ConsoleLogLevels.TRACE,
+        ConsoleLogLevels.INFO,
+        ConsoleLogLevels.WARN,
+        ConsoleLogLevels.ERROR,
+      ],
+    ),
+  );
   if (prefs.getString("loggedInUser") != null) {
-    Emarsys.setContact(await Emarsys.config.contactFieldId() ?? 2575,
-        prefs.getString("loggedInUser") ?? "");
+    Emarsys.setContact(
+      await Emarsys.config.contactFieldId() ?? 2575,
+      prefs.getString("loggedInUser") ?? "",
+    );
   }
   Emarsys.push.registerAndroidNotificationChannels([
     NotificationChannel(
@@ -99,9 +103,7 @@ class _MainScreenState extends State<MainScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       key: messengerKey,
-      appBar: AppBar(
-        title: const Text('Emarsys SDK Example'),
-      ),
+      appBar: AppBar(title: const Text('Emarsys SDK Example')),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _currentIndex,
         onTap: (newIndex) {
@@ -110,18 +112,12 @@ class _MainScreenState extends State<MainScreen> {
           });
         },
         items: const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.home),
-            label: "Home",
-          ),
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
           BottomNavigationBarItem(
             icon: Icon(Icons.track_changes),
             label: "Tracking",
           ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.message),
-            label: "Inbox",
-          ),
+          BottomNavigationBarItem(icon: Icon(Icons.message), label: "Inbox"),
           BottomNavigationBarItem(
             icon: Icon(Icons.bug_report),
             label: "Predict",
@@ -150,22 +146,26 @@ class _MainScreenState extends State<MainScreen> {
   void _initEventStreams() {
     Emarsys.push.pushEventStream.listen((event) {
       messengerKey.currentState?.showSnackBar(
-          SnackBar(content: Text("${event.name} - ${event.payload}")));
+        SnackBar(content: Text("${event.name} - ${event.payload}")),
+      );
       debugPrint(event.name);
     });
     Emarsys.push.silentPushEventStream.listen((event) {
       messengerKey.currentState?.showSnackBar(
-          SnackBar(content: Text("${event.name} - ${event.payload}")));
+        SnackBar(content: Text("${event.name} - ${event.payload}")),
+      );
       debugPrint(event.name);
     });
     Emarsys.geofence.geofenceEventStream.listen((event) {
       messengerKey.currentState?.showSnackBar(
-          SnackBar(content: Text("${event.name} - ${event.payload}")));
+        SnackBar(content: Text("${event.name} - ${event.payload}")),
+      );
       debugPrint(event.name);
     });
     Emarsys.inApp.inAppEventStream.listen((event) {
       messengerKey.currentState?.showSnackBar(
-          SnackBar(content: Text("${event.name} - ${event.payload}")));
+        SnackBar(content: Text("${event.name} - ${event.payload}")),
+      );
       debugPrint(event.name);
     });
   }

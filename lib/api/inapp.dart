@@ -6,10 +6,12 @@ class InApp {
   final Stream<Event> inAppEventStream;
 
   InApp(this._channel, EventChannel _inAppEventChannel)
-      : inAppEventStream = _inAppEventChannel.receiveBroadcastStream().map(
-            (event) => Event(
-                name: event["name"],
-                payload: Map<String, dynamic>.from(event["payload"])));
+    : inAppEventStream = _inAppEventChannel.receiveBroadcastStream().map(
+        (event) => Event(
+          name: event["name"],
+          payload: Map<String, dynamic>.from(event["payload"]),
+        ),
+      );
 
   Future<void> pause() {
     return _channel.invokeMethod('inApp.pause');

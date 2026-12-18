@@ -56,7 +56,9 @@ class _MobileEngageScreenState extends State<MobileEngageScreen> {
 
     if (eventName.isNotEmpty) {
       await Emarsys.trackCustomEvent(
-          eventName, _convertTextToMap(eventPayload));
+        eventName,
+        _convertTextToMap(eventPayload),
+      );
       _showSnackbar("Custom event tracked: $eventName");
       setState(() {
         _customEventNameController.clear();
@@ -73,28 +75,30 @@ class _MobileEngageScreenState extends State<MobileEngageScreen> {
   }
 
   void _showSnackbar(String message) {
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(message)));
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
   }
 
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
-        child: Padding(
-      padding: const EdgeInsets.all(16.0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _buildPushNotificationSwitch(),
-          const SizedBox(height: 16),
-          _buildGeofenceSwitch(),
-          const SizedBox(height: 16),
-          _buildCustomEventSection(),
-          const SizedBox(height: 16),
-          _buildInlineInAppSection(),
-        ],
+      child: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _buildPushNotificationSwitch(),
+            const SizedBox(height: 16),
+            _buildGeofenceSwitch(),
+            const SizedBox(height: 16),
+            _buildCustomEventSection(),
+            const SizedBox(height: 16),
+            _buildInlineInAppSection(),
+          ],
+        ),
       ),
-    ));
+    );
   }
 
   Widget _buildPushNotificationSwitch() {

@@ -25,29 +25,30 @@ void main() {
       "artist": "test_artist",
       "author": "test_author",
       "brand": "test_brand",
-      "year": 1990
+      "year": 1990,
     };
 
     Product prod = Product(
-        productId: "test_productId",
-        title: "test_title",
-        linkUrlString: "test_link",
-        feature: "test_feature",
-        cohort: "test_cohort",
-        customFields: const {"field1": "value1", "field2": "value2"},
-        imageUrlString: "test_imageUrl",
-        zoomImageUrlString: "test_zoomImageUrl",
-        categoryPath: "test_categoryPath",
-        available: true,
-        productDescription: "test_productDescription",
-        price: 12.3,
-        msrp: 45.6,
-        album: "test_album",
-        actor: "test_actor",
-        artist: "test_artist",
-        author: "test_author",
-        brand: "test_brand",
-        year: 1990);
+      productId: "test_productId",
+      title: "test_title",
+      linkUrlString: "test_link",
+      feature: "test_feature",
+      cohort: "test_cohort",
+      customFields: const {"field1": "value1", "field2": "value2"},
+      imageUrlString: "test_imageUrl",
+      zoomImageUrlString: "test_zoomImageUrl",
+      categoryPath: "test_categoryPath",
+      available: true,
+      productDescription: "test_productDescription",
+      price: 12.3,
+      msrp: 45.6,
+      album: "test_album",
+      actor: "test_actor",
+      artist: "test_artist",
+      author: "test_author",
+      brand: "test_brand",
+      year: 1990,
+    );
 
     final Map<String, dynamic> result = mapper.map(prod);
 

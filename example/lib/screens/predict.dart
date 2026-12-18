@@ -47,7 +47,10 @@ class _PredictState extends State<PredictView> {
           _buildCard("Item view", _itemIdController, _trackItemView),
           _buildCard("Search term", _searchTermController, _trackSearchTerm),
           _buildCard(
-              "Category view", _categoryPathController, _trackCategoryView),
+            "Category view",
+            _categoryPathController,
+            _trackCategoryView,
+          ),
           _buildCartAndPurchase(),
           _buildTrackTag(),
           _buildRecommendationSection(),
@@ -57,7 +60,10 @@ class _PredictState extends State<PredictView> {
   }
 
   Widget _buildCard(
-      String title, TextEditingController controller, VoidCallback onTrack) {
+    String title,
+    TextEditingController controller,
+    VoidCallback onTrack,
+  ) {
     return Card(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -83,10 +89,7 @@ class _PredictState extends State<PredictView> {
     return Row(
       children: [
         const Spacer(),
-        TextButton(
-          onPressed: onPressed,
-          child: const Text("Track"),
-        ),
+        TextButton(onPressed: onPressed, child: const Text("Track")),
       ],
     );
   }
@@ -217,11 +220,13 @@ class _PredictState extends State<PredictView> {
 
   void _generateCartItem() {
     setState(() {
-      _cartItems.add(PredictCartItem(
-        itemId: Random().nextInt(10000).toString(),
-        price: Random().nextDouble(),
-        quantity: Random().nextDouble(),
-      ));
+      _cartItems.add(
+        PredictCartItem(
+          itemId: Random().nextInt(10000).toString(),
+          price: Random().nextDouble(),
+          quantity: Random().nextDouble(),
+        ),
+      );
     });
   }
 
@@ -240,7 +245,9 @@ class _PredictState extends State<PredictView> {
           _buildRecommendationButton("Recommend related", _recommendRelated),
           _buildRecommendationButton("Recommend category", _recommendCategory),
           _buildRecommendationButton(
-              "Recommend also bought", _recommendAlsoBought),
+            "Recommend also bought",
+            _recommendAlsoBought,
+          ),
           _buildRecommendationButton("Recommend popular", _recommendPopular),
           _buildRecommendationButton("Recommend personal", _recommendPersonal),
           _buildRecommendationButton("Recommend home", _recommendHome),
@@ -266,7 +273,8 @@ class _PredictState extends State<PredictView> {
 
   Widget _buildProductsToShow() {
     return Text(
-        _productsToShow.map((product) => product.toString()).join("\n"));
+      _productsToShow.map((product) => product.toString()).join("\n"),
+    );
   }
 
   void _recommendSearch() async {

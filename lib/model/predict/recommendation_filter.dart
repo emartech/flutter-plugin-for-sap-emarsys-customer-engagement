@@ -16,7 +16,11 @@ class RecommendationFilter extends _Filter {
   }
 
   RecommendationFilter._create(
-      this.filterType, this.field, this.comparison, this.values);
+    this.filterType,
+    this.field,
+    this.comparison,
+    this.values,
+  );
 }
 
 class _Filter {
@@ -26,13 +30,15 @@ class _Filter {
   late List<String> values;
 
   RecommendationFilter isValue(String value) {
-    return RecommendationFilter._create(
-        filterType, field, Comparison.IS, [value]);
+    return RecommendationFilter._create(filterType, field, Comparison.IS, [
+      value,
+    ]);
   }
 
   RecommendationFilter hasValue(String value) {
-    return RecommendationFilter._create(
-        filterType, field, Comparison.HAS, [value]);
+    return RecommendationFilter._create(filterType, field, Comparison.HAS, [
+      value,
+    ]);
   }
 
   RecommendationFilter inValues(List<String> list) {
@@ -41,7 +47,11 @@ class _Filter {
 
   RecommendationFilter overlapsValues(List<String> list) {
     return RecommendationFilter._create(
-        filterType, field, Comparison.OVERLAPS, list);
+      filterType,
+      field,
+      Comparison.OVERLAPS,
+      list,
+    );
   }
 }
 

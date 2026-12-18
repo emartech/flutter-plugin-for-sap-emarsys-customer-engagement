@@ -4,10 +4,7 @@ import 'package:emarsys_sdk/notification_settings/ios_notification_settings.dart
 class NotificationSettings {
   AndroidNotificationSettings? android;
   IOSNotificationSettings? iOS;
-  NotificationSettings({
-    required this.android,
-    required this.iOS,
-  });
+  NotificationSettings({required this.android, required this.iOS});
 
   NotificationSettings copyWith({
     AndroidNotificationSettings? android,
@@ -23,8 +20,9 @@ class NotificationSettings {
     AndroidNotificationSettings? androidNotificationSettings;
     IOSNotificationSettings? iosNotificationSettings;
     try {
-      androidNotificationSettings =
-          AndroidNotificationSettings.fromMap(map['android']);
+      androidNotificationSettings = AndroidNotificationSettings.fromMap(
+        map['android'],
+      );
     } catch (e) {
       androidNotificationSettings = null;
     }

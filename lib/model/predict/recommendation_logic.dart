@@ -13,11 +13,11 @@ class RecommendationLogic extends Logic with Equatable {
   static const String _PERSONAL = "PERSONAL";
   static const String _HOME = "HOME";
 
-  RecommendationLogic._(
-      {Map<String, dynamic> data = const {},
-      required String name,
-      List<String> variants = const []})
-      : super(name, data, variants);
+  RecommendationLogic._({
+    Map<String, dynamic> data = const {},
+    required String name,
+    List<String> variants = const [],
+  }) : super(name, data, variants);
 
   static RecommendationLogic search({String? searchTerm}) {
     Map<String, String> dataMap = {};

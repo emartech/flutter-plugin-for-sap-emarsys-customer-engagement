@@ -11,19 +11,23 @@ void main() {
 
   setUpAll(() async {
     final config = EmarsysConfig(
-        applicationCode: applicationCode, merchantId: merchantId);
+      applicationCode: applicationCode,
+      merchantId: merchantId,
+    );
     await Emarsys.setup(config);
   });
 
-  testWidgets("hardwareId should return a non-null value",
-      (WidgetTester tester) async {
+  testWidgets("hardwareId should return a non-null value", (
+    WidgetTester tester,
+  ) async {
     final result = await Emarsys.config.hardwareId();
     expect(result, isNot(equals(null)));
     expect(result, isNot(equals("")));
   });
 
-  testWidgets("applicationCode should return the expected value",
-      (WidgetTester tester) async {
+  testWidgets("applicationCode should return the expected value", (
+    WidgetTester tester,
+  ) async {
     final result = await Emarsys.config.applicationCode();
     expect(result, equals(applicationCode));
   });
@@ -35,14 +39,16 @@ void main() {
         .onError((error, stackTrace) => onErrorHasBeenCalled = true);
     expect(onErrorHasBeenCalled, false);
   });
-  testWidgets("languageCode should return a non-null value",
-      (WidgetTester tester) async {
+  testWidgets("languageCode should return a non-null value", (
+    WidgetTester tester,
+  ) async {
     final result = await Emarsys.config.languageCode();
     expect(result, isNot(equals(null)));
   });
 
-  testWidgets("merchantId should return the expected value",
-      (WidgetTester tester) async {
+  testWidgets("merchantId should return the expected value", (
+    WidgetTester tester,
+  ) async {
     final result = await Emarsys.config.merchantId();
     expect(result, equals(merchantId));
   });
@@ -54,13 +60,15 @@ void main() {
         .onError((error, stackTrace) => onErrorHasBeenCalled = true);
     expect(onErrorHasBeenCalled, false);
   });
-  testWidgets("sdkVersion should return  a non-null value",
-      (WidgetTester tester) async {
+  testWidgets("sdkVersion should return  a non-null value", (
+    WidgetTester tester,
+  ) async {
     final result = await Emarsys.config.sdkVersion();
     expect(result, isNot(equals(null)));
   });
-  testWidgets("notificationSettings should return  a non-null value",
-      (WidgetTester tester) async {
+  testWidgets("notificationSettings should return  a non-null value", (
+    WidgetTester tester,
+  ) async {
     NotificationSettings result = await Emarsys.config.notificationSettings();
     if (Platform.isAndroid) {
       expect(result.android, isNot(equals(null)));

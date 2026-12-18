@@ -15,8 +15,9 @@ void main() {
   });
 
   test('hasValue should create RecommendationFilter', () async {
-    var result =
-        RecommendationFilter.include("testField").hasValue("testValue");
+    var result = RecommendationFilter.include(
+      "testField",
+    ).hasValue("testValue");
     expect(result.comparison, Comparison.HAS);
     expect(result.field, "testField");
     expect(result.filterType, FilterType.INCLUDE);
@@ -24,8 +25,9 @@ void main() {
   });
 
   test('inValue should create RecommendationFilter', () async {
-    var result = RecommendationFilter.include("testField")
-        .inValues(["testValue1", "testValue2"]);
+    var result = RecommendationFilter.include(
+      "testField",
+    ).inValues(["testValue1", "testValue2"]);
     expect(result.comparison, Comparison.IN);
     expect(result.field, "testField");
     expect(result.filterType, FilterType.INCLUDE);
@@ -33,8 +35,9 @@ void main() {
   });
 
   test('overlapsValues should create RecommendationFilter', () async {
-    var result = RecommendationFilter.include("testField")
-        .overlapsValues(["testValue1", "testValue2"]);
+    var result = RecommendationFilter.include(
+      "testField",
+    ).overlapsValues(["testValue1", "testValue2"]);
     expect(result.comparison, Comparison.OVERLAPS);
     expect(result.field, "testField");
     expect(result.filterType, FilterType.INCLUDE);

@@ -12,20 +12,22 @@ void main() {
   test('fetchMessages should delegate to the Platform', () async {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(channel, (MethodCall methodCall) async {
-      expect(methodCall.method, 'inbox.fetchMessages');
-      return [<String, dynamic>{}];
-    });
+          expect(methodCall.method, 'inbox.fetchMessages');
+          return [<String, dynamic>{}];
+        });
 
     await Emarsys.messageInbox.fetchMessages();
   });
 
   test('addTag should delegate to the Platform', () async {
-     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(channel, (MethodCall methodCall) async {
-      expect(methodCall.method, 'inbox.addTag');
-      expect(methodCall.arguments,
-          {"messageId": "testMessageId", "tag": "testTag"});
-    });
+          expect(methodCall.method, 'inbox.addTag');
+          expect(methodCall.arguments, {
+            "messageId": "testMessageId",
+            "tag": "testTag",
+          });
+        });
 
     await Emarsys.messageInbox.addTag(messageId, tag);
   });
@@ -33,11 +35,13 @@ void main() {
   test('removeTag should delegate to the Platform', () async {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(channel, (MethodCall methodCall) async {
-      expect(methodCall.method, 'inbox.removeTag');
-      expect(methodCall.arguments,
-          {"messageId": "testMessageId", "tag": "testTag"});
-      return;
-    });
+          expect(methodCall.method, 'inbox.removeTag');
+          expect(methodCall.arguments, {
+            "messageId": "testMessageId",
+            "tag": "testTag",
+          });
+          return;
+        });
 
     await Emarsys.messageInbox.removeTag(messageId, tag);
   });

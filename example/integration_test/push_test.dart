@@ -17,25 +17,30 @@ void main() {
         .catchError((error) => expect(error, null));
   });
 
-  testWidgets("call pushSendingEnabled with false",
-      (WidgetTester tester) async {
+  testWidgets("call pushSendingEnabled with false", (
+    WidgetTester tester,
+  ) async {
     await Emarsys.push
         .pushSendingEnabled(false)
         .catchError((error) => expect(error, null));
   });
 
   testWidgets("call registerNotificationChannels", (WidgetTester tester) async {
-    await Emarsys.push.registerAndroidNotificationChannels([
-      NotificationChannel(
-          id: "ems_sample_news",
-          name: "News",
-          description: "News and updates go into this channel",
-          importance: NotificationChannel.IMPORTANCE_HIGH),
-      NotificationChannel(
-          id: "ems_sample_messages",
-          name: "Messages",
-          description: "Important messages go into this channel",
-          importance: NotificationChannel.IMPORTANCE_HIGH),
-    ]).catchError((error) => expect(error, null));
+    await Emarsys.push
+        .registerAndroidNotificationChannels([
+          NotificationChannel(
+            id: "ems_sample_news",
+            name: "News",
+            description: "News and updates go into this channel",
+            importance: NotificationChannel.IMPORTANCE_HIGH,
+          ),
+          NotificationChannel(
+            id: "ems_sample_messages",
+            name: "Messages",
+            description: "Important messages go into this channel",
+            importance: NotificationChannel.IMPORTANCE_HIGH,
+          ),
+        ])
+        .catchError((error) => expect(error, null));
   });
 }

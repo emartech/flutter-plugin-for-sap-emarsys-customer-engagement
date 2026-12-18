@@ -9,13 +9,14 @@ class GeofenceModel extends Equatable {
   final double? waitInterval;
   final List<GeofenceTrigger> triggers;
 
-  const GeofenceModel(
-      {required this.id,
-      required this.lat,
-      required this.lon,
-      required this.radius,
-      required this.waitInterval,
-      required this.triggers});
+  const GeofenceModel({
+    required this.id,
+    required this.lat,
+    required this.lon,
+    required this.radius,
+    required this.waitInterval,
+    required this.triggers,
+  });
 
   @override
   List<Object?> get props => [id, lat, lon, radius, waitInterval, triggers];

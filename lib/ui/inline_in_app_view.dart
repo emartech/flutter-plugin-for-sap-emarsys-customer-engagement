@@ -13,17 +13,15 @@ class InlineInAppView extends StatelessWidget {
   final bool androidUseVirtualDisplay;
   final String viewType = "inlineInAppView";
   final Map<String, String> creationParams;
-  InlineInAppView(
-      {Key? key,
-      required this.viewId,
-      this.androidUseVirtualDisplay = false,
-      this.onAppEvent,
-      this.onCompleted,
-      this.onClose})
-      : creationParams = {
-          "viewId": viewId,
-        },
-        super(key: key);
+  InlineInAppView({
+    Key? key,
+    required this.viewId,
+    this.androidUseVirtualDisplay = false,
+    this.onAppEvent,
+    this.onCompleted,
+    this.onClose,
+  }) : creationParams = {"viewId": viewId},
+       super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -53,29 +51,31 @@ class InlineInAppView extends StatelessWidget {
 
   Widget _buildAndroidHybridDisplay() {
     return PlatformViewLink(
-        viewType: viewType,
-        surfaceFactory:
-            (BuildContext context, PlatformViewController controller) {
-          return AndroidViewSurface(
-            controller: controller as AndroidViewController,
-            gestureRecognizers: const <Factory<OneSequenceGestureRecognizer>>{},
-            hitTestBehavior: PlatformViewHitTestBehavior.opaque,
-          );
-        },
-        onCreatePlatformView: (PlatformViewCreationParams params) {
-          return PlatformViewsService.initSurfaceAndroidView(
+      viewType: viewType,
+      surfaceFactory:
+          (BuildContext context, PlatformViewController controller) {
+            return AndroidViewSurface(
+              controller: controller as AndroidViewController,
+              gestureRecognizers:
+                  const <Factory<OneSequenceGestureRecognizer>>{},
+              hitTestBehavior: PlatformViewHitTestBehavior.opaque,
+            );
+          },
+      onCreatePlatformView: (PlatformViewCreationParams params) {
+        return PlatformViewsService.initSurfaceAndroidView(
             id: params.id,
             viewType: viewType,
             layoutDirection: TextDirection.ltr,
             creationParams: creationParams,
             creationParamsCodec: const StandardMessageCodec(),
           )
-            ..addOnPlatformViewCreatedListener((id) {
-              _onPlatformViewCreated(id);
-            })
-            ..addOnPlatformViewCreatedListener(params.onPlatformViewCreated)
-            ..create();
-        });
+          ..addOnPlatformViewCreatedListener((id) {
+            _onPlatformViewCreated(id);
+          })
+          ..addOnPlatformViewCreatedListener(params.onPlatformViewCreated)
+          ..create();
+      },
+    );
   }
 
   Widget _buildIOSDisplay() {
@@ -97,32 +97,44 @@ class InlineInAppView extends StatelessWidget {
   @visibleForTesting
   void registerOnCloseListener(int id) {
     EventChannel? eventChannel = EventChannel("inlineInAppViewOnClose$id");
-    eventChannel.receiveBroadcastStream().listen((event) {
-      onClose?.call();
-    }).onError((error) {
-      print(error);
-    });
+    eventChannel
+        .receiveBroadcastStream()
+        .listen((event) {
+          onClose?.call();
+        })
+        .onError((error) {
+          print(error);
+        });
   }
 
   @visibleForTesting
   void registerOnCompletedListener(int id) {
     EventChannel? eventChannel = EventChannel("inlineInAppViewOnCompleted$id");
-    eventChannel.receiveBroadcastStream().listen((event) {
-      onCompleted?.call();
-    }).onError((error) {
-      print(error);
-    });
+    eventChannel
+        .receiveBroadcastStream()
+        .listen((event) {
+          onCompleted?.call();
+        })
+        .onError((error) {
+          print(error);
+        });
   }
 
   @visibleForTesting
   void registerOnAppEventListener(int id) {
     EventChannel? eventChannel = EventChannel("inlineInAppViewOnAppEvent$id");
-    eventChannel.receiveBroadcastStream().listen((event) {
-      onAppEvent?.call(Event(
-          name: event["name"],
-          payload: Map<String, dynamic>.from(event["payload"])));
-    }).onError((error) {
-      print(error);
-    });
+    eventChannel
+        .receiveBroadcastStream()
+        .listen((event) {
+          onAppEvent?.call(
+            Event(
+              name: event["name"],
+              payload: Map<String, dynamic>.from(event["payload"]),
+            ),
+          );
+        })
+        .onError((error) {
+          print(error);
+        });
   }
 }

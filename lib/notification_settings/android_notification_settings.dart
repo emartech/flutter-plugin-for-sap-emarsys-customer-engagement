@@ -30,7 +30,8 @@ class AndroidNotificationSettings {
       areNotificationsEnabled: map['areNotificationsEnabled'],
       importance: map['importance'],
       channelSettings: List<ChannelSettings>.from(
-          map['channelSettings']?.map((x) => ChannelSettings.fromMap(x))),
+        map['channelSettings']?.map((x) => ChannelSettings.fromMap(x)),
+      ),
     );
   }
 

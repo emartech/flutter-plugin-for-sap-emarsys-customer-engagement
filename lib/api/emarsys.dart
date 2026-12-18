@@ -20,13 +20,16 @@ import 'predict.dart';
 
 typedef _GetCallbackHandle = CallbackHandle? Function(Function callback);
 const MethodChannel _channel = MethodChannel('com.emarsys.methods');
-const EventChannel _silentPushEventChannel =
-    EventChannel('com.emarsys.events.silentPush');
+const EventChannel _silentPushEventChannel = EventChannel(
+  'com.emarsys.events.silentPush',
+);
 const EventChannel _pushEventChannel = EventChannel('com.emarsys.events.push');
-const EventChannel _geofenceEventChannel =
-    EventChannel('com.emarsys.events.geofence');
-const EventChannel _inAppEventChannel =
-    EventChannel('com.emarsys.events.inApp');
+const EventChannel _geofenceEventChannel = EventChannel(
+  'com.emarsys.events.geofence',
+);
+const EventChannel _inAppEventChannel = EventChannel(
+  'com.emarsys.events.inApp',
+);
 
 class Emarsys {
   static Push push = Push(_channel, _pushEventChannel, _silentPushEventChannel);
@@ -37,15 +40,19 @@ class Emarsys {
 
   static MessageInbox messageInbox = MessageInbox(_channel, MessageMapper());
 
-  static Geofence geofence =
-      Geofence(_channel, GeofenceMapper(), _geofenceEventChannel);
+  static Geofence geofence = Geofence(
+    _channel,
+    GeofenceMapper(),
+    _geofenceEventChannel,
+  );
 
   static Predict predict = Predict(
-      _channel,
-      ProductMapper(),
-      CartItemListMapper(),
-      RecommendationFilterListMapper(),
-      ProductToMapMapper());
+    _channel,
+    ProductMapper(),
+    CartItemListMapper(),
+    RecommendationFilterListMapper(),
+    ProductToMapMapper(),
+  );
 
   static Future<void> setup(EmarsysConfig config) {
     Emarsys._initialize();
@@ -55,7 +62,7 @@ class Emarsys {
   static Future<void> setContact(int contactFieldId, String contactFieldValue) {
     return _channel.invokeMethod('setContact', {
       "contactFieldId": contactFieldId,
-      "contactFieldValue": contactFieldValue
+      "contactFieldValue": contactFieldValue,
     });
   }
 
@@ -64,7 +71,9 @@ class Emarsys {
   }
 
   static Future<void> trackCustomEvent(
-      String eventName, Map<String, String>? eventAttributes) {
+    String eventName,
+    Map<String, String>? eventAttributes,
+  ) {
     Map<String, Object> attributes = <String, Object>{};
     attributes["eventName"] = eventName;
     if (eventAttributes != null) {
@@ -73,8 +82,8 @@ class Emarsys {
     return _channel.invokeMethod('trackCustomEvent', attributes);
   }
 
-  static final _GetCallbackHandle _getCallbackHandle =
-      (Function callback) => PluginUtilities.getCallbackHandle(callback);
+  static final _GetCallbackHandle _getCallbackHandle = (Function callback) =>
+      PluginUtilities.getCallbackHandle(callback);
 
   static Future<bool> _initialize() async {
     bool? result = false;
@@ -83,8 +92,9 @@ class Emarsys {
       if (handle == null) {
         return false;
       }
-      result = await _channel.invokeMethod<bool>(
-          'android.initialize', {'callbackHandle': handle.toRawHandle()});
+      result = await _channel.invokeMethod<bool>('android.initialize', {
+        'callbackHandle': handle.toRawHandle(),
+      });
     }
     return result ?? false;
   }
@@ -93,8 +103,9 @@ class Emarsys {
 @pragma('vm:entry-point')
 Future<void> _callbackDispatcher() async {
   WidgetsFlutterBinding.ensureInitialized();
-  const MethodChannel backgroundChannel =
-      MethodChannel('com.emarsys.background');
+  const MethodChannel backgroundChannel = MethodChannel(
+    'com.emarsys.background',
+  );
   backgroundChannel.setMethodCallHandler((MethodCall call) async {
     final List<dynamic> args = call.arguments;
     final handle = CallbackHandle.fromRawHandle(args[0]);

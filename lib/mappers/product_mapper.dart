@@ -7,7 +7,8 @@ class ProductMapper extends Mapper<List<Map<String, dynamic>>, List<Product>> {
   List<Product> map(List<dynamic> input) {
     return input
         .where((element) => element != null && (element as Map).isNotEmpty)
-        .map((productMap) => Product(
+        .map(
+          (productMap) => Product(
             productId: productMap["productId"],
             title: productMap["title"],
             linkUrlString: productMap["linkUrlString"],
@@ -26,7 +27,9 @@ class ProductMapper extends Mapper<List<Map<String, dynamic>>, List<Product>> {
             artist: productMap["artist"],
             author: productMap["author"],
             brand: productMap["brand"],
-            year: productMap["year"]))
+            year: productMap["year"],
+          ),
+        )
         .toList();
   }
 }

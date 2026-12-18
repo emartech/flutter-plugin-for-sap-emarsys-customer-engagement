@@ -13,8 +13,9 @@ void main() {
     await Emarsys.setup(config);
   });
 
-  testWidgets("call setContact and check contactFieldId",
-      (WidgetTester tester) async {
+  testWidgets("call setContact and check contactFieldId", (
+    WidgetTester tester,
+  ) async {
     await Emarsys.setContact(2575, "test@test.com")
         .then((value) => debugPrint("SET CONTACT"))
         .catchError((error) => expect(error, null));

@@ -17,59 +17,77 @@ class Predict {
   final RecommendationFilterListMapper _recommendationFilterListMapper;
   final ProductToMapMapper _productToMapMapper;
 
-  Predict(this._channel, this._productMapper, this._cartItemListMapper,
-      this._recommendationFilterListMapper, this._productToMapMapper)
-      : _logicMapper = LogicMapper(_cartItemListMapper);
+  Predict(
+    this._channel,
+    this._productMapper,
+    this._cartItemListMapper,
+    this._recommendationFilterListMapper,
+    this._productToMapMapper,
+  ) : _logicMapper = LogicMapper(_cartItemListMapper);
 
   Future<void> trackItemView(String itemId) async {
     return _channel.invokeMethod('predict.trackItemView', {'itemId': itemId});
   }
 
   Future<void> trackSearchTerm(String searchTerm) async {
-    return _channel
-        .invokeMethod('predict.trackSearchTerm', {'searchTerm': searchTerm});
+    return _channel.invokeMethod('predict.trackSearchTerm', {
+      'searchTerm': searchTerm,
+    });
   }
 
   Future<void> trackCategoryView(String categoryPath) async {
-    return _channel.invokeMethod(
-        'predict.trackCategoryView', {'categoryPath': categoryPath});
+    return _channel.invokeMethod('predict.trackCategoryView', {
+      'categoryPath': categoryPath,
+    });
   }
 
   Future<void> trackTag(
-      String eventName, Map<String, String>? attributes) async {
-    return _channel.invokeMethod(
-        'predict.trackTag', {'eventName': eventName, 'attributes': attributes});
+    String eventName,
+    Map<String, String>? attributes,
+  ) async {
+    return _channel.invokeMethod('predict.trackTag', {
+      'eventName': eventName,
+      'attributes': attributes,
+    });
   }
 
   Future<void> trackCart(List<CartItem> items) async {
-    return _channel.invokeMethod(
-        'predict.trackCart', {'items': _cartItemListMapper.map(items)});
+    return _channel.invokeMethod('predict.trackCart', {
+      'items': _cartItemListMapper.map(items),
+    });
   }
 
   Future<void> trackPurchase(String orderId, List<CartItem> items) async {
     if (items.isNotEmpty) {
-      return _channel.invokeMethod('predict.trackPurchase',
-          {"orderId": orderId, 'items': _cartItemListMapper.map(items)});
+      return _channel.invokeMethod('predict.trackPurchase', {
+        "orderId": orderId,
+        'items': _cartItemListMapper.map(items),
+      });
     } else {
       throw PlatformException(
-          code: '42', message: 'Items list should not be empty!');
+        code: '42',
+        message: 'Items list should not be empty!',
+      );
     }
   }
 
   Future<void> trackRecommendationClick(Product product) async {
-    return _channel.invokeMethod('predict.trackRecommendationClick',
-        {"product": _productToMapMapper.map(product)});
+    return _channel.invokeMethod('predict.trackRecommendationClick', {
+      "product": _productToMapMapper.map(product),
+    });
   }
 
-  Future<List<Product>> recommendProducts(
-      {required Logic logic,
-      List<RecommendationFilter>? filters,
-      int? limit,
-      String? availabilityZone}) async {
+  Future<List<Product>> recommendProducts({
+    required Logic logic,
+    List<RecommendationFilter>? filters,
+    int? limit,
+    String? availabilityZone,
+  }) async {
     Map<String, dynamic> attributes = {"logic": _logicMapper.map(logic)};
     if (filters != null) {
-      attributes["recommendationFilter"] =
-          _recommendationFilterListMapper.map(filters);
+      attributes["recommendationFilter"] = _recommendationFilterListMapper.map(
+        filters,
+      );
     }
     if (limit != null) {
       attributes["limit"] = limit;
@@ -77,8 +95,10 @@ class Predict {
     if (availabilityZone != null) {
       attributes["availabilityZone"] = availabilityZone;
     }
-    List<dynamic>? products =
-        await _channel.invokeMethod('predict.recommendProducts', attributes);
+    List<dynamic>? products = await _channel.invokeMethod(
+      'predict.recommendProducts',
+      attributes,
+    );
     if (products == null) {
       throw TypeError();
     }

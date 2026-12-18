@@ -39,7 +39,7 @@ void main() {
       "imageAltText": "testImageAltText",
       "receivedAt": 1234,
       "updatedAt": 4321,
-      "expiresAt": 5678
+      "expiresAt": 5678,
     };
     fullMessageMap["tags"] = ["TAG1", "TAG2", "TAG3"];
     fullMessageMap["properties"] = {"key1": "value1", "key2": "value2"};
@@ -49,57 +49,61 @@ void main() {
         "title": "actionTitle1",
         "type": "MEAppEvent",
         "name": "actionName1",
-        "payload": {"key11": "value", "key12": 123}
+        "payload": {"key11": "value", "key12": 123},
       },
       {
         "id": "actionId2",
         "title": "actionTitle2",
         "type": "MECustomEvent",
         "name": "actionName2",
-        "payload": {"key21": "value", "key22": 456}
+        "payload": {"key21": "value", "key22": 456},
       },
       {
         "id": "actionId4",
         "title": "actionTitle4",
         "type": "OpenExternalUrl",
-        "url": "https://www.emarsys.com"
-      }
+        "url": "https://www.emarsys.com",
+      },
     ];
 
     ActionModel appEventAction = AppEventActionModel(
-        id: "actionId1",
-        title: "actionTitle1",
-        type: "MEAppEvent",
-        name: "actionName1",
-        payload: {"key11": "value", "key12": 123});
+      id: "actionId1",
+      title: "actionTitle1",
+      type: "MEAppEvent",
+      name: "actionName1",
+      payload: {"key11": "value", "key12": 123},
+    );
 
     ActionModel customEventAction = CustomEventActionModel(
-        id: "actionId2",
-        title: "actionTitle2",
-        type: "MECustomEvent",
-        name: "actionName2",
-        payload: {"key21": "value", "key22": 456});
+      id: "actionId2",
+      title: "actionTitle2",
+      type: "MECustomEvent",
+      name: "actionName2",
+      payload: {"key21": "value", "key22": 456},
+    );
 
     ActionModel openExternalUrlAction = OpenExternalUrlActionModel(
-        id: "actionId4",
-        title: "actionTitle4",
-        type: "OpenExternalUrl",
-        url: "https://www.emarsys.com");
+      id: "actionId4",
+      title: "actionTitle4",
+      type: "OpenExternalUrl",
+      url: "https://www.emarsys.com",
+    );
 
     Message expectedMessage = Message(
-        id: "testId",
-        campaignId: "testCampaignId",
-        collapseId: "testCollapseId",
-        title: "testTitle",
-        body: "testBody",
-        imageUrl: "testImageUrl",
-        imageAltText: "testImageAltText",
-        receivedAt: 1234,
-        updatedAt: 4321,
-        expiresAt: 5678,
-        tags: const ["TAG1", "TAG2", "TAG3"],
-        properties: const {"key1": "value1", "key2": "value2"},
-        actions: [appEventAction, customEventAction, openExternalUrlAction]);
+      id: "testId",
+      campaignId: "testCampaignId",
+      collapseId: "testCollapseId",
+      title: "testTitle",
+      body: "testBody",
+      imageUrl: "testImageUrl",
+      imageAltText: "testImageAltText",
+      receivedAt: 1234,
+      updatedAt: 4321,
+      expiresAt: 5678,
+      tags: const ["TAG1", "TAG2", "TAG3"],
+      properties: const {"key1": "value1", "key2": "value2"},
+      actions: [appEventAction, customEventAction, openExternalUrlAction],
+    );
 
     List<Message> result = mapper.map([fullMessageMap]);
 

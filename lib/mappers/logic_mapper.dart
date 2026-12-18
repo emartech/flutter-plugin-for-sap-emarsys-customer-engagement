@@ -14,8 +14,9 @@ class LogicMapper extends Mapper<Logic, Map<String, dynamic>> {
     mapFromLogic["name"] = input.name;
     if (mapFromLogic["name"] == "CART") {
       mapFromLogic["data"] = {};
-      mapFromLogic["data"]["cartItems"] =
-          _cartItemListMapper.map(input.data["cartItems"]);
+      mapFromLogic["data"]["cartItems"] = _cartItemListMapper.map(
+        input.data["cartItems"],
+      );
     } else {
       mapFromLogic["data"] = input.data;
     }

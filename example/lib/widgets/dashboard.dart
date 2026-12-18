@@ -25,8 +25,7 @@ class _DashboardState extends State<Dashboard> {
     String fetchedApplicationCode =
         await Emarsys.config.applicationCode() ?? "-";
     String fetchedMerchantId = await Emarsys.config.merchantId() ?? "-";
-    int? fetchedContactFieldId =
-        await Emarsys.config.contactFieldId(); 
+    int? fetchedContactFieldId = await Emarsys.config.contactFieldId();
     String fetchedLanguageCode = await Emarsys.config.languageCode();
     String fetchedSdkVersion = await Emarsys.config.sdkVersion();
 
@@ -34,8 +33,7 @@ class _DashboardState extends State<Dashboard> {
       hardwareId = fetchedHardwareId;
       applicationCode = fetchedApplicationCode;
       merchantId = fetchedMerchantId;
-      contactFieldId =
-          fetchedContactFieldId?.toString() ?? "-"; 
+      contactFieldId = fetchedContactFieldId?.toString() ?? "-";
       languageCode = fetchedLanguageCode;
       sdkVersion = fetchedSdkVersion;
     });
@@ -65,10 +63,7 @@ class _DashboardState extends State<Dashboard> {
       padding: const EdgeInsets.symmetric(vertical: 4.0),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text(label),
-          Text(value),
-        ],
+        children: [Text(label), Text(value)],
       ),
     );
   }

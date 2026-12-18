@@ -43,10 +43,8 @@ class _InboxMessagesState extends State<InboxMessages> {
   Widget _buildInboxMessage(Message message) {
     return AnimatedSwitcher(
       duration: const Duration(milliseconds: 200),
-      transitionBuilder: (child, animation) => FadeTransition(
-        opacity: animation,
-        child: child,
-      ),
+      transitionBuilder: (child, animation) =>
+          FadeTransition(opacity: animation, child: child),
       child: selectedMessages.contains(message.id)
           ? _buildSelectedInboxMessage(message)
           : _buildUnselectedInboxMessage(message),
@@ -90,10 +88,7 @@ class _InboxMessagesState extends State<InboxMessages> {
 
   Widget _buildMessageTags(Message message) {
     return Row(
-      children: [
-        const Text("Tags: "),
-        Text(message.tags?.join(", ") ?? "-"),
-      ],
+      children: [const Text("Tags: "), Text(message.tags?.join(", ") ?? "-")],
     );
   }
 

@@ -10,9 +10,9 @@ void main() {
   test('pause should delegate to the Platform', () async {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(channel, (MethodCall methodCall) async {
-      expect(methodCall.method, 'inApp.pause');
-      return null;
-    });
+          expect(methodCall.method, 'inApp.pause');
+          return null;
+        });
 
     await Emarsys.inApp.pause();
   });
@@ -20,18 +20,18 @@ void main() {
   test('resume should delegate to the Platform', () async {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(channel, (MethodCall methodCall) async {
-      expect(methodCall.method, 'inApp.resume');
-      return null;
-    });
+          expect(methodCall.method, 'inApp.resume');
+          return null;
+        });
     await Emarsys.inApp.resume();
   });
 
   test('isPaused should return true', () async {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(channel, (MethodCall methodCall) async {
-      expect(methodCall.method, 'inApp.isPaused');
-      return true;
-    });
+          expect(methodCall.method, 'inApp.isPaused');
+          return true;
+        });
 
     await Emarsys.inApp.isPaused();
   });
@@ -39,8 +39,8 @@ void main() {
   test('isPaused should throw error', () async {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(channel, (MethodCall methodCall) async {
-      return null;
-    });
+          return null;
+        });
 
     expect(Emarsys.inApp.isPaused(), throwsA(isA<TypeError>()));
   });

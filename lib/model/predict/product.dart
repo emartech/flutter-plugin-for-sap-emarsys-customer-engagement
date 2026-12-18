@@ -24,30 +24,31 @@ class Product extends Equatable {
   final String? brand;
   final int? year;
 
-  Product(
-      {required this.productId,
-      required this.title,
-      required this.linkUrlString,
-      required this.feature,
-      required this.cohort,
-      required this.customFields,
-      this.imageUrlString,
-      this.zoomImageUrlString,
-      this.categoryPath,
-      this.available,
-      this.productDescription,
-      this.price,
-      this.msrp,
-      this.album,
-      this.actor,
-      this.artist,
-      this.author,
-      this.brand,
-      this.year})
-      : linkUrl = Uri.parse(linkUrlString),
-        imageUrl = imageUrlString != null ? Uri.parse(imageUrlString) : null,
-        zoomImageUrl =
-            zoomImageUrlString != null ? Uri.parse(zoomImageUrlString) : null;
+  Product({
+    required this.productId,
+    required this.title,
+    required this.linkUrlString,
+    required this.feature,
+    required this.cohort,
+    required this.customFields,
+    this.imageUrlString,
+    this.zoomImageUrlString,
+    this.categoryPath,
+    this.available,
+    this.productDescription,
+    this.price,
+    this.msrp,
+    this.album,
+    this.actor,
+    this.artist,
+    this.author,
+    this.brand,
+    this.year,
+  }) : linkUrl = Uri.parse(linkUrlString),
+       imageUrl = imageUrlString != null ? Uri.parse(imageUrlString) : null,
+       zoomImageUrl = zoomImageUrlString != null
+           ? Uri.parse(zoomImageUrlString)
+           : null;
 
   @override
   List<Object?> get props {
@@ -73,7 +74,7 @@ class Product extends Equatable {
       artist,
       author,
       brand,
-      year
+      year,
     ];
   }
 }

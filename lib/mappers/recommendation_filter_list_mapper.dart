@@ -6,8 +6,10 @@ class RecommendationFilterListMapper
   @override
   List<Map<String, dynamic>> map(List<RecommendationFilter> input) {
     return input
-        .map((recommendationFilter) =>
-            mapRecommendationFilter(recommendationFilter))
+        .map(
+          (recommendationFilter) =>
+              mapRecommendationFilter(recommendationFilter),
+        )
         .toList();
   }
 
@@ -16,7 +18,7 @@ class RecommendationFilterListMapper
       "filterType": input.filterType.toShortString(),
       "field": input.field,
       "comparison": input.comparison.toShortString(),
-      "values": input.values
+      "values": input.values,
     };
   }
 }

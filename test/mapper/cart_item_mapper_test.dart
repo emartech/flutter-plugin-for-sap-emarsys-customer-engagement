@@ -16,11 +16,11 @@ void main() {
   test('map should return with correct result', () async {
     List<Map<String, dynamic>> expected = [
       {"itemId": "id1", "price": 1, "quantity": 1},
-      {"itemId": "id2", "price": 2, "quantity": 2}
+      {"itemId": "id2", "price": 2, "quantity": 2},
     ];
     List<CartItem> cartItems = [
       PredictCartItem(itemId: "id1", price: 1, quantity: 1),
-      PredictCartItem(itemId: "id2", price: 2, quantity: 2)
+      PredictCartItem(itemId: "id2", price: 2, quantity: 2),
     ];
 
     List<Map<String, dynamic>> result = mapper.map(cartItems);

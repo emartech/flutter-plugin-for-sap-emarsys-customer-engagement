@@ -37,18 +37,18 @@ class Message extends Equatable {
 
   @override
   List<Object?> get props => [
-        id,
-        campaignId,
-        collapseId,
-        title,
-        body,
-        imageUrl,
-        imageAltText,
-        receivedAt,
-        updatedAt,
-        expiresAt,
-        tags,
-        properties,
-        actions
-      ];
+    id,
+    campaignId,
+    collapseId,
+    title,
+    body,
+    imageUrl,
+    imageAltText,
+    receivedAt,
+    updatedAt,
+    expiresAt,
+    tags,
+    properties,
+    actions,
+  ];
 }

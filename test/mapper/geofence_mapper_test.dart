@@ -33,7 +33,7 @@ void main() {
       "lat": 12.34,
       "lon": 56.78,
       "radius": 30.0,
-      "waitInterval": 90.12
+      "waitInterval": 90.12,
     };
     fullMessageMap["triggers"] = [
       {
@@ -43,8 +43,8 @@ void main() {
         "action": {
           "actionKey1": "actionValue1",
           "actionKey12": "actionValue12",
-          "actionKey13": 123
-        }
+          "actionKey13": 123,
+        },
       },
       {
         "id": "trigger2",
@@ -53,38 +53,41 @@ void main() {
         "action": {
           "actionKey2": "actionValue2",
           "actionKey22": "actionValue22",
-          "actionKey23": 456
-        }
-      }
+          "actionKey23": 456,
+        },
+      },
     ];
 
     GeofenceTrigger trigger1 = const GeofenceTrigger(
-        id: "trigger1",
-        type: "Type1",
-        loiteringDelay: 123,
-        action: {
-          "actionKey1": "actionValue1",
-          "actionKey12": "actionValue12",
-          "actionKey13": 123
-        });
+      id: "trigger1",
+      type: "Type1",
+      loiteringDelay: 123,
+      action: {
+        "actionKey1": "actionValue1",
+        "actionKey12": "actionValue12",
+        "actionKey13": 123,
+      },
+    );
 
     GeofenceTrigger trigger2 = const GeofenceTrigger(
-        id: "trigger2",
-        type: "Type2",
-        loiteringDelay: 456,
-        action: {
-          "actionKey2": "actionValue2",
-          "actionKey22": "actionValue22",
-          "actionKey23": 456
-        });
+      id: "trigger2",
+      type: "Type2",
+      loiteringDelay: 456,
+      action: {
+        "actionKey2": "actionValue2",
+        "actionKey22": "actionValue22",
+        "actionKey23": 456,
+      },
+    );
 
     GeofenceModel expectedMessage = GeofenceModel(
-        id: "testId",
-        lat: 12.34,
-        lon: 56.78,
-        radius: 30.0,
-        waitInterval: 90.12,
-        triggers: [trigger1, trigger2]);
+      id: "testId",
+      lat: 12.34,
+      lon: 56.78,
+      radius: 30.0,
+      waitInterval: 90.12,
+      triggers: [trigger1, trigger2],
+    );
 
     List<GeofenceModel> result = mapper.map([fullMessageMap]);
 

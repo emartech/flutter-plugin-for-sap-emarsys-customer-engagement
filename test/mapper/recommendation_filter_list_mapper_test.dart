@@ -20,18 +20,22 @@ void main() {
       "filterType": "EXCLUDE",
       "field": "testField1",
       "comparison": "IS",
-      "values": ["testValue1"]
+      "values": ["testValue1"],
     });
     expectedResult.add({
       "filterType": "INCLUDE",
       "field": "testField2",
       "comparison": "IN",
-      "values": ["testValue2", "testValue3"]
+      "values": ["testValue2", "testValue3"],
     });
-    testFilters
-        .add(RecommendationFilter.exclude("testField1").isValue("testValue1"));
-    testFilters.add(RecommendationFilter.include("testField2")
-        .inValues(["testValue2", "testValue3"]));
+    testFilters.add(
+      RecommendationFilter.exclude("testField1").isValue("testValue1"),
+    );
+    testFilters.add(
+      RecommendationFilter.include(
+        "testField2",
+      ).inValues(["testValue2", "testValue3"]),
+    );
 
     final List<Map<String, dynamic>> result = mapper.map(testFilters);
 

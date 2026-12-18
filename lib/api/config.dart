@@ -8,13 +8,15 @@ class Config {
   Config(this._channel);
 
   Future<void> changeApplicationCode(String applicationCode) async {
-    return _channel.invokeMethod(
-        'config.changeApplicationCode', {"applicationCode": applicationCode});
+    return _channel.invokeMethod('config.changeApplicationCode', {
+      "applicationCode": applicationCode,
+    });
   }
 
   Future<void> changeMerchantId(String merchantId) async {
-    return _channel
-        .invokeMethod('config.changeMerchantId', {"merchantId": merchantId});
+    return _channel.invokeMethod('config.changeMerchantId', {
+      "merchantId": merchantId,
+    });
   }
 
   Future<String?> applicationCode() {
@@ -46,8 +48,9 @@ class Config {
   }
 
   Future<NotificationSettings> notificationSettings() async {
-    Map<dynamic, dynamic>? notificationSettings =
-        await _channel.invokeMethod('config.notificationSettings');
+    Map<dynamic, dynamic>? notificationSettings = await _channel.invokeMethod(
+      'config.notificationSettings',
+    );
     if (notificationSettings == null) {
       throw TypeError();
     }

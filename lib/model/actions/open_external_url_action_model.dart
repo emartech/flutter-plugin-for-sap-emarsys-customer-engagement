@@ -5,12 +5,12 @@ import 'package:emarsys_sdk/model/action_model.dart';
 class OpenExternalUrlActionModel extends ActionModel with Equatable {
   final String url;
 
-  OpenExternalUrlActionModel(
-      {required String id,
-      required String title,
-      required String type,
-      required this.url})
-      : super(id, title, type);
+  OpenExternalUrlActionModel({
+    required String id,
+    required String title,
+    required String type,
+    required this.url,
+  }) : super(id, title, type);
 
   @override
   List<Object> get props => [id, title, type, url];

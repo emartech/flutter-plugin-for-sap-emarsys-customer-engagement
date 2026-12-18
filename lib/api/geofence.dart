@@ -9,11 +9,12 @@ class Geofence {
   final GeofenceMapper _mapper;
 
   Geofence(this._channel, this._mapper, EventChannel _geofenceEventChannel)
-      : geofenceEventStream = _geofenceEventChannel
-            .receiveBroadcastStream()
-            .map((event) => Event(
-                name: event["name"],
-                payload: Map<String, dynamic>.from(event["payload"])));
+    : geofenceEventStream = _geofenceEventChannel.receiveBroadcastStream().map(
+        (event) => Event(
+          name: event["name"],
+          payload: Map<String, dynamic>.from(event["payload"]),
+        ),
+      );
 
   Future<void> enable() {
     return _channel.invokeMethod('geofence.enable');
@@ -24,8 +25,9 @@ class Geofence {
   }
 
   Future<void> setInitialEnterTriggerEnabled(bool enabled) {
-    return _channel.invokeMethod(
-        'geofence.initialEnterTriggerEnabled', {'enabled': enabled});
+    return _channel.invokeMethod('geofence.initialEnterTriggerEnabled', {
+      'enabled': enabled,
+    });
   }
 
   Future<void> iOSRequestAlwaysAuthorization() {
@@ -41,10 +43,9 @@ class Geofence {
   }
 
   Future<List<GeofenceModel>> registeredGeofences() async {
-    List<Map<String, dynamic>> geofences =
-        List.from(await _channel.invokeMethod('geofence.registeredGeofences'))
-            .map((geofence) => Map<String, dynamic>.from(geofence))
-            .toList();
+    List<Map<String, dynamic>> geofences = List.from(
+      await _channel.invokeMethod('geofence.registeredGeofences'),
+    ).map((geofence) => Map<String, dynamic>.from(geofence)).toList();
     return _mapper.map(geofences);
   }
 }

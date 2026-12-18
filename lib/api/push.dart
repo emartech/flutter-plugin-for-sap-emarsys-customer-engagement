@@ -7,21 +7,29 @@ class Push {
   final Stream<Event> pushEventStream;
   final Stream<Event> silentPushEventStream;
 
-  Push(this._channel, EventChannel _pushEventChannel,
-      EventChannel _silentPushEventChannel)
-      : pushEventStream = _pushEventChannel.receiveBroadcastStream().map(
+  Push(
+    this._channel,
+    EventChannel _pushEventChannel,
+    EventChannel _silentPushEventChannel,
+  ) : pushEventStream = _pushEventChannel.receiveBroadcastStream().map(
+        (event) => Event(
+          name: event["name"],
+          payload: Map<String, dynamic>.from(event["payload"]),
+        ),
+      ),
+      silentPushEventStream = _silentPushEventChannel
+          .receiveBroadcastStream()
+          .map(
             (event) => Event(
-                name: event["name"],
-                payload: Map<String, dynamic>.from(event["payload"]))),
-        silentPushEventStream = _silentPushEventChannel
-            .receiveBroadcastStream()
-            .map((event) => Event(
-                name: event["name"],
-                payload: Map<String, dynamic>.from(event["payload"])));
+              name: event["name"],
+              payload: Map<String, dynamic>.from(event["payload"]),
+            ),
+          );
 
   Future<void> pushSendingEnabled(bool enable) {
-    return _channel.invokeMethod(
-        'push.pushSendingEnabled', {'pushSendingEnabled': enable});
+    return _channel.invokeMethod('push.pushSendingEnabled', {
+      'pushSendingEnabled': enable,
+    });
   }
 
   Future<void> setPushToken(String pushToken) {
@@ -29,10 +37,12 @@ class Push {
   }
 
   Future<void> registerAndroidNotificationChannels(
-      List<NotificationChannel> notificationChannels) {
+    List<NotificationChannel> notificationChannels,
+  ) {
     return _channel.invokeMethod('push.android.registerNotificationChannels', {
-      'notificationChannels':
-          notificationChannels.map((channel) => channel.toMap()).toList()
+      'notificationChannels': notificationChannels
+          .map((channel) => channel.toMap())
+          .toList(),
     });
   }
 }
